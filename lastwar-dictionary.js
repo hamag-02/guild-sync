@@ -1,18 +1,18 @@
 // Candidate glossary; verify localized labels against the game before treating them as official.
 const LASTWAR_TERMS = {
   "連盟軍事演習": {
-    "en": "Marshal's Guard",
-    "id": "Pengawal Marsekal",
-    "zh-Hant": "元帥親衛隊",
-    "zh": "元帅亲卫队",
-    "ko": "원수 경호대"
+    "en": "Alliance Exercise",
+    "id": "Latihan Aliansi",
+    "zh-Hant": "聯盟軍事演習",
+    "zh": "联盟军事演习",
+    "ko": "연맹 군사 훈련"
   },
   "軍事演習": {
-    "en": "Marshal's Guard",
-    "id": "Pengawal Marsekal",
-    "zh-Hant": "元帥親衛隊",
-    "zh": "元帅亲卫队",
-    "ko": "원수 경호대"
+    "en": "Alliance Exercise",
+    "id": "Latihan Aliansi",
+    "zh-Hant": "聯盟軍事演習",
+    "zh": "联盟军事演习",
+    "ko": "연맹 군사 훈련"
   },
   "ゾンビ侵攻": {
     "en": "Zombie Siege",
@@ -162,7 +162,7 @@ const LASTWAR_TERMS = {
     "ko": "보호막"
   },
   "増援": {
-    "en": "Reinforcements",
+    "en": "Reinforcement",
     "id": "Bala Bantuan",
     "zh-Hant": "增援",
     "zh": "增援",
@@ -176,7 +176,7 @@ const LASTWAR_TERMS = {
     "ko": "주둔"
   },
   "不可侵条約": {
-    "en": "NAP",
+    "en": "Non-Aggression Pact (NAP)",
     "id": "NAP",
     "zh-Hant": "互不侵犯協議",
     "zh": "互不侵犯协议",
@@ -307,11 +307,102 @@ const LASTWAR_TERMS = {
     "zh-Hant": "伺服器重置",
     "zh": "服务器重置",
     "ko": "서버 초기화"
+  },
+  "元帥親衛隊": {
+    "en": "Marshal Guard",
+    "id": "Pengawal Marsekal",
+    "zh-Hant": "元帥親衛隊",
+    "zh": "元帅亲卫队",
+    "ko": "원수 경호대"
+  },
+  "議事堂争奪戦": {
+    "en": "Capitol Conquest",
+    "id": "Perebutan Capitol",
+    "zh-Hant": "議事堂爭奪戰",
+    "zh": "议事堂争夺战",
+    "ko": "의사당 쟁탈전"
+  },
+  "将軍の試練": {
+    "en": "Vanguard Trial",
+    "id": "Ujian Vanguard",
+    "zh-Hant": "將軍的試煉",
+    "zh": "将军的试炼",
+    "ko": "장군의 시련"
+  },
+  "ゾンビ兄貴": {
+    "en": "Zombie Boss",
+    "id": "Bos Zombie",
+    "zh-Hant": "殭屍首領",
+    "zh": "僵尸首领",
+    "ko": "좀비 보스"
+  },
+  "軍事拠点": {
+    "en": "Stronghold",
+    "id": "Benteng",
+    "zh-Hant": "軍事據點",
+    "zh": "军事据点",
+    "ko": "군사 거점"
+  },
+  "基地": {
+    "en": "Base",
+    "id": "Markas",
+    "zh-Hant": "基地",
+    "zh": "基地",
+    "ko": "기지"
+  },
+  "本部": {
+    "en": "Headquarters (HQ)",
+    "id": "Markas Besar (HQ)",
+    "zh-Hant": "總部 (HQ)",
+    "zh": "总部 (HQ)",
+    "ko": "본부 (HQ)"
+  },
+  "戦争狂乱": {
+    "en": "War Frenzy",
+    "id": "Kegilaan Perang",
+    "zh-Hant": "戰爭狂亂",
+    "zh": "战争狂乱",
+    "ko": "전쟁 광란"
+  },
+  "部隊": {
+    "en": "Squad",
+    "id": "Skuad",
+    "zh-Hant": "部隊",
+    "zh": "部队",
+    "ko": "부대"
+  },
+  "戦車": {
+    "en": "Tank",
+    "id": "Tank",
+    "zh-Hant": "戰車",
+    "zh": "坦克",
+    "ko": "전차"
+  },
+  "航空機": {
+    "en": "Aircraft",
+    "id": "Pesawat",
+    "zh-Hant": "飛機",
+    "zh": "飞机",
+    "ko": "항공기"
+  },
+  "ロケットランチャー": {
+    "en": "Missile Vehicle",
+    "id": "Kendaraan Rudal",
+    "zh-Hant": "飛彈車",
+    "zh": "导弹车",
+    "ko": "미사일 차량"
+  },
+  "砂漠": {
+    "en": "Desert Storm",
+    "id": "Badai Gurun",
+    "zh-Hant": "沙漠風暴",
+    "zh": "沙漠风暴",
+    "ko": "사막 폭풍"
   }
 };
 async function translateLastWar(text, code, fn) {
   const terms = Object.keys(LASTWAR_TERMS).filter(k=>LASTWAR_TERMS[k][code]).sort((a,b)=>b.length-a.length);
-  const re = new RegExp([...terms, '\\b(?:R[1-5]|VS|NAP|HQ|PvP|PvE|UR|SSR)\\b'].join('|'),'g');
+  const re = new RegExp([...terms, '\\b(?:R[1-5]|VS|NAP|HQ|PvP|PvE|UR|SSR|Marshal|MG|ZS|WD|DS|WS|CC|AR|Vanguard|DW|DE|ZB|SH)\\b'].join('|'),'g');
   let last=0, out='';
   async function piece(s) {
     if (!/[\p{L}\p{N}]/u.test(s) || !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(s)) return s;
